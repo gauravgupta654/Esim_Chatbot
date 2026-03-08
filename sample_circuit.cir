@@ -1,0 +1,20 @@
+* Sample Circuit for eSim Copilot Testing
+
+* Voltage source
+V1 In 0 DC 5V
+V2 Source2 0 SIN(0 5 1k)
+
+* Resistors
+R1 In NodeA 1k
+R2 NodeA NodeB 2k
+
+* Floating Node (NodeC is not connected to ground or any return path)
+R3 NodeB NodeC 1k
+C1 NodeC Floating_Point 10u
+
+* Diode referencing a missing model '1N4148_MISSING'
+D1 NodeB 0 1N4148_MISSING
+
+* Simulation command
+.tran 1m 100m
+.end
